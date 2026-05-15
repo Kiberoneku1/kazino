@@ -1,26 +1,92 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Mini App Counter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Hamster Clicker — Telegram Mini App</title>
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
-    <!--Подлкючаем Telegram Web App SDK-->
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Telegram WebApp SDK (optional but adds native mini app behavior) -->
+    <script src="https://telegram.org/js/telegram-web-app.js?56"></script>
 </head>
 <body>
-    <div class="container">
-        <h1 id="app-title">Mini App</h1>
-        <p class="counter-label">Ваш счет:</p>
-        <div class="counter-display">
-            <span id="counter-value">0</span>
+    <div class="app-container">
+        <!-- Header: Coins & Stats -->
+        <div class="header">
+            <div class="coin-balance">
+                <span class="coin-icon">🪙</span>
+                <span id="coinAmount">0</span>
+            </div>
+            <div class="stats-row">
+                <div class="stat-badge">
+                    <span>💪 Click: </span>
+                    <strong id="clickPowerValue">1</strong>
+                </div>
+                <div class="stat-badge">
+                    <span>⚡ Passive: </span>
+                    <strong id="passiveIncomeValue">0</strong>
+                    <span>/sec</span>
+                </div>
+            </div>
         </div>
-        <div class="button-group">
-            <button id="increment-button" class="main-button">+1</button>
-            <button id="reset-button" class="secondary-button">Сбросить</button>
+
+        <!-- Main Click Area (Hamster Combat Style) -->
+        <div class="click-area">
+            <div class="hamster-button" id="clickButton">
+                🐹
+            </div>
+            <div class="click-hint">tap to earn coins!</div>
         </div>
-        <p id="user-info" class="user-info"></p>
+
+        <!-- SHOP: Upgrades section -->
+        <div class="shop-section">
+            <h2 class="shop-title">🏪 UPGRADES</h2>
+            <div class="upgrades-container">
+                <!-- Click Power Upgrade Card -->
+                <div class="upgrade-card" id="clickUpgradeCard">
+                    <div class="upgrade-icon">💪</div>
+                    <div class="upgrade-info">
+                        <h3>Click Power</h3>
+                        <p class="upgrade-desc">+1 coin per click</p>
+                        <div class="upgrade-stats">
+                            <span>Level: <strong id="clickLevel">0</strong></span>
+                            <span>Current: <strong id="currentClickPower">1</strong> → <span id="nextClickBonus">+1</span></span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-icon">🪙</span>
+                            <span id="clickUpgradeCost">10</span>
+                        </div>
+                    </div>
+                    <button class="buy-btn" id="buyClickUpgrade">Upgrade</button>
+                </div>
+
+                <!-- Passive Income Upgrade Card -->
+                <div class="upgrade-card" id="passiveUpgradeCard">
+                    <div class="upgrade-icon">⚡</div>
+                    <div class="upgrade-info">
+                        <h3>Passive Income</h3>
+                        <p class="upgrade-desc">+1 coin/sec (always)</p>
+                        <div class="upgrade-stats">
+                            <span>Level: <strong id="passiveLevel">0</strong></span>
+                            <span>Current: <strong id="currentPassive">0</strong>/sec → +1/sec</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-icon">🪙</span>
+                            <span id="passiveUpgradeCost">15</span>
+                        </div>
+                    </div>
+                    <button class="buy-btn" id="buyPassiveUpgrade">Upgrade</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional info & reset -->
+        <div class="footer-actions">
+            <button id="resetGameBtn" class="reset-btn">⟳ Reset Progress</button>
+            <div class="small-note">💰 Earnings save automatically & offline income works!</div>
+        </div>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
